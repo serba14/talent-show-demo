@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Talent Show Demo</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 10px; background: #f0f0f0; }
+  h1 { text-align: center; }
+  .clip { background: white; padding: 10px; margin: 10px 0; border-radius: 6px; }
+  video { max-width: 100%; border-radius: 6px; }
+  button { margin-top: 6px; padding: 6px 12px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+  button:active { background: #0056b3; }
+  p { margin: 4px 0 0; }
+</style>
+</head>
+<body>
+<h1>AI-Powered Talent Show Demo</h1>
+<div id="clips"></div>
+
+<script>
+  // Fake clips data
+  const clips = [
+    { id: 1, src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm", votes: 5 },
+    { id: 2, src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/bee.webm", votes: 3 },
+    { id: 3, src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/river.webm", votes: 8 }
+  ];
+
+  function renderClips() {
+    const container = document.getElementById("clips");
+    container.innerHTML = "";
+    clips.forEach(c => {
+      const div = document.createElement("div");
+      div.className = "clip";
+      div.innerHTML = `
+        <video src="${c.src}" controls></video>
+        <p>Votes: <span id="votes-${c.id}">${c.votes}</span></p>
+        <button onclick="voteClip(${c.id})">Vote</button>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function voteClip(id) {
+    const clip = clips.find(c => c.id === id);
+    if (clip) {
+      clip.votes++;
+      document.getElementById(`votes-${id}`).textContent = clip.votes;
+    }
+  }
+
+  renderClips();
+</script>
+</body>
+</html>
